@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suggestions and remarks | Buildnest</title>
 <meta name="description" content="Send a suggestion, bug report or compliment about Focus Ledger, MoneyMinted or the Buildnest website.">
+<link rel="canonical" href="https://smrutik200725.github.io/buildnest/suggestions.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Buildnest">
+<meta property="og:title" content="Suggestions and remarks | Buildnest">
+<meta property="og:description" content="Send a suggestion, bug report or compliment about Focus Ledger, MoneyMinted or the Buildnest website.">
+<meta property="og:url" content="https://smrutik200725.github.io/buildnest/suggestions.html">
+<meta name="theme-color" content="#eef3f5">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='17' rx='11' ry='13' fill='%237FC4BE'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +29,7 @@
       Buildnest
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="apps.html">Apps</a>
+      <a href="apps.html">Products</a>
       <a href="about.html">About</a>
       <a href="suggestions.html" aria-current="page">Suggestions</a>
     </nav>
@@ -36,20 +45,21 @@
 </section>
 <section class="section">
   <div class="wrap narrow">
-    <form id="feedback" novalidate>
+    <form id="feedback">
       <div class="field">
         <label for="name">Your name <span class="opt">(optional)</span></label>
-        <input id="name" type="text" autocomplete="name">
+        <input id="name" type="text" maxlength="100" autocomplete="name">
       </div>
       <div class="field">
         <label for="email">Your email <span class="opt">(optional, only if you'd like a reply)</span></label>
-        <input id="email" type="email" autocomplete="email">
+        <input id="email" type="email" maxlength="254" autocomplete="email">
       </div>
       <div class="field">
         <label for="about">What is this about?</label>
         <select id="about">
           <option>Focus Ledger</option>
           <option>MoneyMinted</option>
+          <option>Annapurna Campus ERP</option>
           <option>The Buildnest website</option>
           <option>Something else</option>
         </select>
@@ -69,76 +79,14 @@
         <p class="hint" id="count">0 of 2000 characters</p>
       </div>
       <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Send message</button>
+      <button class="btn" type="submit">Open email draft</button>
       <p id="status" role="status" aria-live="polite"></p>
     </form>
-    <p class="muted" style="margin-top:32px">Sending opens your email app with the message ready to go. You can also write to <a href="mailto:studiobuildnest@gmail.com">studiobuildnest@gmail.com</a> directly.</p>
+    <noscript><p>JavaScript is needed to prepare your email draft. Please email <a href="mailto:studiobuildnest@gmail.com">studiobuildnest@gmail.com</a> directly.</p></noscript>
+    <p class="muted form-note">This form opens your email app with a draft. You still need to send it from your email app. You can also write to <a href="mailto:studiobuildnest@gmail.com">studiobuildnest@gmail.com</a> directly.</p>
   </div>
 </section>
-<script>
-(function () {
-  // To receive messages without opening an email app, paste a form endpoint URL here
-  // (for example a Google Apps Script web app or a form service). Leave empty to use email.
-  var ENDPOINT = "";
-  var TO = "studiobuildnest@gmail.com";
-
-  var form = document.getElementById("feedback");
-  var message = document.getElementById("message");
-  var count = document.getElementById("count");
-  var status = document.getElementById("status");
-
-  function setStatus(text, kind) {
-    status.textContent = text;
-    status.className = kind || "";
-  }
-
-  message.addEventListener("input", function () {
-    count.textContent = message.value.length + " of 2000 characters";
-  });
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var text = message.value.trim();
-    if (!text) {
-      setStatus("Write a message before sending.", "error");
-      message.focus();
-      return;
-    }
-    if (document.getElementById("website").value) {
-      setStatus("Thank you. Your message was sent.", "ok");
-      return;
-    }
-
-    var kind = form.querySelector('input[name="kind"]:checked').value;
-    var about = document.getElementById("about").value;
-    var name = document.getElementById("name").value.trim();
-    var email = document.getElementById("email").value.trim();
-    var subject = "[Buildnest] " + kind + ": " + about;
-    var body = text + "\n\n---\nFrom: " + (name || "Anonymous") + (email ? " <" + email + ">" : "");
-
-    if (ENDPOINT) {
-      setStatus("Sending...", "");
-      fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ kind: kind, about: about, name: name, email: email, message: text })
-      }).then(function (r) {
-        if (!r.ok) throw new Error("bad status");
-        form.reset();
-        count.textContent = "0 of 2000 characters";
-        setStatus("Thank you. Your message was sent.", "ok");
-      }).catch(function () {
-        setStatus("Your message could not be sent. Try again, or email " + TO + " directly.", "error");
-      });
-      return;
-    }
-
-    window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-    setStatus("Your email app should open with your message ready to send. If it doesn't, email " + TO + " directly.", "ok");
-  });
-})();
-</script>
+<script defer src="assets/feedback.js"></script>
 
 </main>
 <footer class="site-footer">

@@ -279,3 +279,28 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .status { padding-top: 0; }
   .site-footer .wrap { grid-template-columns: 1fr; }
 }
+
+/* Product catalog: consistent cards without introducing a build dependency. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; min-width: 0; }
+.site-header { border-bottom: 1px solid var(--line); }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.app, .app:last-child { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); min-width: 0; box-shadow: 0 5px 18px #17262b08; }
+.app > div { display: flex; flex-direction: column; flex: 1; }
+.app .status { padding: 0; margin: 0; font-size: .85rem; }
+.app h3 { font-size: 1.5rem; }
+.app p:not(.status) { font-size: 1rem; }
+.app .app-links { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.dot.project { background: #b58f5c; border-color: #7a5a3a; }
+.form-note { margin-top: 32px; }
+.site-footer { overflow-wrap: anywhere; }
+@media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .site-header .wrap { gap: 10px; }
+  .site-nav { gap: 18px; }
+  .hero { padding: 36px 0 48px; }
+  .section { padding: 38px 0; }
+  .apps { grid-template-columns: 1fr; }
+  .app { padding: 23px; }
+}
